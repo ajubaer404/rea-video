@@ -579,7 +579,7 @@ def sc_feast(ctx, t, d, L, T):
                  look=-1, blink=blinker(t, 3.4)))
     ctx.restore()
     table(ctx, t, eaten)
-    if burp > 0.05:
+    if burp > 0.05 and not COMIC:
         text_center(ctx, 'BURP!', 790, 300 - 30 * burp, 64, fill=(1, 0.9, 0.3), strk=(0.2, 0.05, 0.05),
                     alpha=min(1, burp * 2), scale=0.7 + 0.5 * burp, face='DejaVu Sans')
     # quick smear flash at the pig-eating moment
@@ -1172,6 +1172,7 @@ SC = {
     'dawn': (sc_dawn, cam_dawn_, 'dawn'),
     'title': (sc_title, lambda t, d, L: cam_screen(t, d), 'none'),
 }
+COMIC = False  # comic renderer draws its own screen text / SFX lettering
 TINT = {'night': (0.5, 0.55, 0.85), 'cellar': (0.6, 0.5, 0.52)}
 XFADE = {'dawn': 0.6, 'title': 0.5}
 
@@ -1222,7 +1223,7 @@ def draw_scene(ctx, i, t, T):
     if mood != 'none':
         vignette(ctx, 0.5 if mood in ('day', 'dawn') else 0.65)
     # scene-specific screen text
-    if s['id'] == 'coldopen':
+    if s['id'] == 'coldopen' and not COMIC:
         a = smooth(0.6, 1.2, t) * (1 - smooth(4.2, 4.8, t))
         ctx.select_font_face('DejaVu Serif', cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_BOLD)
         ctx.set_font_size(34)
@@ -1233,7 +1234,7 @@ def draw_scene(ctx, i, t, T):
         ctx.stroke_preserve()
         ctx.set_source_rgba(1, 0.93, 0.78, a)
         ctx.fill()
-    if s['id'] == 'castle':
+    if s['id'] == 'castle' and not COMIC:
         a = smooth(0.0, 0.15, t) * (1 - smooth(1.6, 2.0, t))
         if a > 0:
             ctx.save()
